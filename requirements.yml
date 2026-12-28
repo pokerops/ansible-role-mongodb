@@ -1,7 +1,6 @@
 ---
 roles: []
 collections:
-  - name: nephelaiio.plugins
-  - name: community.general
-  - name: community.mongodb
-  - name: ansible.utils
+  - name: https://github.com/nephelaiio/ansible-collection-plugins.git
+    type: git
+    version: 0.1.7

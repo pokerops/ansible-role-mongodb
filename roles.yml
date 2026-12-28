@@ -1,4 +1,8 @@
 ---
 roles:
   - name: nephelaiio.mongodb_repo
+    src: https://github.com/nephelaiio/ansible-role-mongodb-repo.git
+    version: 0.1.8
   - name: robertdebock.update
+    src: https://github.com/robertdebock/ansible-role-update.git
+    version: 3.7.0
