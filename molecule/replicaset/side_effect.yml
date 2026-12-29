@@ -90,7 +90,7 @@
               ansible.builtin.include_role:
                 name: pokerops.mongodb
               vars:
-                mongodb_replicaset_hosts: "{{_running_hosts }}"
+                mongodb_replicaset_hosts: "{{ _running_hosts }}"
                 mongodb_replicaset_members: "{{ hostvars['localhost']['_config_members'] }}"
                 mongodb_votes_group: "_replicaset_votes_in_six"
                 mongodb_non_votes_group: "_replicaset_non_votes_in_six"
@@ -168,7 +168,7 @@
               ansible.builtin.set_fact:
                 _config_members: "{{ _members | map(_map_format, '%s:' + _port) | list }}"
               vars:
-                _addresses: "{{_running_hosts | map('extract', hostvars, _addr_attrs) }}"
+                _addresses: "{{ _running_hosts | map('extract', hostvars, _addr_attrs) }}"
                 _members: "{{ _addresses | list }}"
               delegate_to: localhost
               delegate_facts: true
@@ -177,7 +177,7 @@
               ansible.builtin.include_role:
                 name: pokerops.mongodb
               vars:
-                mongodb_replicaset_hosts: "{{_running_hosts }}"
+                mongodb_replicaset_hosts: "{{ _running_hosts }}"
                 mongodb_replicaset_members: "{{ hostvars['localhost']['_config_members'] }}"
                 mongodb_votes_group: "_replicaset_votes_in_five"
                 mongodb_non_votes_group: "_replicaset_non_votes_in_five"
@@ -255,7 +255,7 @@
               ansible.builtin.set_fact:
                 _config_members: "{{ _members | map(_map_format, '%s:' + _port) | list }}"
               vars:
-                _addresses: "{{_running_hosts | map('extract', hostvars, _addr_attrs) }}"
+                _addresses: "{{ _running_hosts | map('extract', hostvars, _addr_attrs) }}"
                 _members: "{{ _addresses | list }}"
               delegate_to: localhost
               delegate_facts: true
